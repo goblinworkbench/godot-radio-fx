@@ -1,0 +1,11 @@
+.godot/
+addons/gut/
+artifacts/*
+!artifacts/.gdignore
+.cache/
+.xdg/
+__pycache__/
+*.pyc
+build/
+tools/downloads/*
+!tools/downloads/.gitignore

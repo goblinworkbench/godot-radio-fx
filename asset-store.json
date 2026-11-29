@@ -1,0 +1,19 @@
+{
+  "title": "Godot Radio FX",
+  "author": "Goblin Workbench",
+  "publisher_slug": "goblin-workbench",
+  "asset_slug": "godot-radio-fx",
+  "version": "0.1.0",
+  "minimum_godot_version": "4.5.1",
+  "tested_godot_versions": ["4.5.1", "4.7.2"],
+  "type": "Addon",
+  "license": "MIT",
+  "price": "Free",
+  "summary": "Give your game's audio the sound of a radio receiver, from clear AM to a failing orderwire.",
+  "description": "Turn your game's WAVs or decoded PCM into radio chatter, a mistuned shortwave receiver, or a telephone line that cuts in and out. Choose AM, narrowband FM, USB, LSB, CW, or orderwire, then adjust tuning, noise, fading, squelch and interference. Give each receiver its own settings and audio bus. An interactive demo includes eleven guided auditions using procedural sound. The addon is pure GDScript and requires no plugin activation. It simulates the sound of a receiver and works with audio you supply. Tested with Godot 4.5.1 and 4.7.2 on Linux.",
+  "tags": ["audio", "radio", "sound effects", "gdscript"],
+  "ai_usage_disclosure": "Generative AI was used to write the addon code, tests and documentation and to create the icon artwork. Demo audio is synthesized procedurally in GDScript.",
+  "install_path": "addons/radio_fx",
+  "source_url": "https://github.com/goblinworkbench/godot-radio-fx",
+  "changelog": "Initial release with six receiver modes, isolated audio buses, WAV and decoded PCM input, and an interactive demo with eleven guided auditions."
+}

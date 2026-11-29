@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: MIT
+name: radio-fx
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  headless:
+    runs-on: [self-hosted, linux, x64, radio-fx-rootless]
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Build pinned Godot 4.5.1 and GUT 9.5.0 container
+        run: bash tools/checks.sh build
+      - name: Headless tests, real-bus WAV spectra and demo screenshot
+        run: bash tools/checks.sh all
+      - name: Licence and release inventory
+        run: bash tools/checks.sh license
+      - name: Rehearse release archives without publishing
+        run: bash tools/checks.sh package

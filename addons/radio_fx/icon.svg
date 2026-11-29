@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+<title id="title">Goblin Workbench Radio FX</title>
+<rect width="256" height="256" rx="44" fill="#101c22"/>
+<path d="M55 83 23 44l69 20M201 83l32-39-69 20" fill="#8bd6bc" stroke="#8bd6bc" stroke-width="12" stroke-linejoin="round"/>
+<rect x="42" y="66" width="172" height="146" rx="26" fill="#080f13" stroke="#8bd6bc" stroke-width="10"/>
+<path d="M61 137h30l12-30 15 62 17-72 18 55 12-15h30" fill="none" stroke="#e8c783" stroke-width="9" stroke-linejoin="round"/>
+<circle cx="80" cy="189" r="7" fill="#8bd6bc"/><path d="M104 189h66" stroke="#8bd6bc" stroke-width="8" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="RadioFXPreset" load_steps=2 format=3]
+[ext_resource type="Script" path="../core/radio_preset.gd" id="1"]
+[resource]
+script = ExtResource("1")
+title = "Distant fading signal"
+settings = {"qsb": 0.85, "qsb_rate_hz": 0.17, "qrn": 0.35, "qrm": 0.2, "crashes": 0.25}

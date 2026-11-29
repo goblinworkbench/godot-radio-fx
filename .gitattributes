@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.png binary
+*.wav binary
+*.zip binary
+*.gz binary
+# Provider source ZIPs install only the addon in existing projects.
+/** export-ignore
+/addons !export-ignore
+/addons/radio_fx !export-ignore
+/addons/radio_fx/** !export-ignore
+/addons/radio_fx/tests export-ignore
+/addons/radio_fx/tests/** export-ignore

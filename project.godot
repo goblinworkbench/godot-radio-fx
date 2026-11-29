@@ -1,0 +1,23 @@
+; SPDX-License-Identifier: MIT
+; Standalone demo; runtime use requires only addons/radio_fx/.
+config_version=5
+
+[application]
+config/name="Godot Radio FX · Goblin Workbench"
+config/version="0.1.0"
+config/description="Procedural radio receiver effects by Goblin Workbench"
+config/icon="res://addons/radio_fx/icon.svg"
+run/main_scene="res://addons/radio_fx/demo/demo.tscn"
+run/max_fps=60
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=1000
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+
+[audio]
+driver/mix_rate=48000

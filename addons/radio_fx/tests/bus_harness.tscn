@@ -1,0 +1,12 @@
+; SPDX-License-Identifier: MIT
+[gd_scene load_steps=3 format=3]
+[ext_resource type="Script" path="bus_harness.gd" id="1"]
+[ext_resource type="Script" path="../core/radio_receiver.gd" id="2"]
+[node name="RadioFXBusHarness" type="Node"]
+script = ExtResource("1")
+[node name="Receiver" type="Node" parent="."]
+script = ExtResource("2")
+random_seed = 1937
+[node name="Orderwire" type="Node" parent="."]
+script = ExtResource("2")
+random_seed = 1938

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="RadioFXProfile" load_steps=2 format=3]
+[ext_resource type="Script" path="../core/radio_profile.gd" id="1"]
+[resource]
+script = ExtResource("1")
+mode = "FM"
+low_hz = 300.0
+high_hz = 3400.0
+tuning_width_hz = 2500.0
+needs_bfo = false
+restrict_bandwidth = false

@@ -1,0 +1,7 @@
+.git
+.godot
+artifacts
+addons/gut
+.cache
+.xdg
+__pycache__

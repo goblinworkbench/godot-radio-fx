@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+FROM docker.io/library/python:3.12.12-slim-bookworm@sha256:2986c55feb36e6cae00fa1fefb454283e4b33f35e75ff8bdd123b134130be301
+USER root
+COPY apt.lock /tmp/radio-fx-apt.lock
+RUN apt-get update -qq && xargs apt-get install -y --no-install-recommends < /tmp/radio-fx-apt.lock && rm -rf /var/lib/apt/lists/*
+COPY requirements.lock /tmp/radio-fx-requirements.lock
+RUN pip install --no-cache-dir -r /tmp/radio-fx-requirements.lock
+COPY downloads /opt/downloads
+COPY download_dependencies.py /opt/download_dependencies.py
+RUN timeout 900 python /opt/download_dependencies.py && godot --headless --version
+COPY desktop_apt.lock /tmp/radio-fx-desktop-apt.lock
+RUN apt-get update -qq && xargs apt-get install -y --no-install-recommends < /tmp/radio-fx-desktop-apt.lock && rm -rf /var/lib/apt/lists/*
+ENV GODOT_SILENCE_ROOT_WARNING=1
+WORKDIR /work
+ENTRYPOINT []

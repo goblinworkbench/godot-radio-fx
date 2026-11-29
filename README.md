@@ -14,6 +14,8 @@ It needs no downloaded assets. An optional file picker accepts your own dry PCM 
 
 ![Demo showing AM audition and receiver controls](docs/media/am.png)
 
+![Demo showing an SSB USB audition](docs/media/ssb_usb.png)
+
 ![Demo showing a failing orderwire audition](docs/media/orderwire.png)
 
 **AI assistance.** Generative AI was used to write the addon code, tests and
@@ -99,9 +101,8 @@ container for analysis. Builds/installations never need to run on the host.
 Use Godot **4.5.1 or newer in the 4.5 series**, or **Godot 4.7** (tested
 with 4.7.2). Both versions support manual installation.
 
-1. Download `godot-radio-fx-0.1.0-addon.zip` from GitHub Releases or the Godot
-   Asset Store website. In Godot 4.7, you can also install **Godot Radio FX**
-   from the editor’s **Asset Store** tab and skip extraction.
+1. Download `godot-radio-fx-0.1.0-addon.zip` from the
+   [GitHub release](https://github.com/goblinworkbench/godot-radio-fx/releases/tag/v0.1.0).
 2. For a manual install, extract the ZIP at the root of your project so the
    scripts land in `res://addons/radio_fx/`. Keep the included `LICENSE` and
    `.gd.uid` files. From a source checkout, copy the same directory and omit

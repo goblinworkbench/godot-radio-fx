@@ -1,10 +1,11 @@
 # Licence audit
 
-Every published file is listed below. MIT applies to the addon, demo, tests,
+Every published file is listed below. MIT applies to the addon, interactive demo, tests,
 tooling and documentation. The imported addon already supplied an MIT licence;
 each imported code file had an MIT SPDX header. Resource/scene/UID files were
 reviewed as accompanying addon material. No contradictory notice or bundled
 third-party audio, font, image or code was found. Demo screenshots are original.
+The listening demo is original synthesized speech and DSP audio dedicated under CC0 1.0.
 
 Imported source hashes identify the exact reviewed input before extraction edits.
 They are evidence of the reviewed snapshot, not a substitute for rights-holder
@@ -84,6 +85,7 @@ from the release. See [toolchain notices](TOOLCHAIN.md).
 | `docs/media/.gdignore` | MIT | Original extraction work; MIT | — |
 | `docs/media/am.png` | MIT | Godot demo screenshot; MIT | — |
 | `docs/media/orderwire.png` | MIT | Godot demo screenshot; MIT | — |
+| `docs/media/radio-fx-demo.wav` | CC0-1.0 | Original listening demo with eSpeak NG speech and Godot DSP | — |
 | `docs/media/ssb_usb.png` | MIT | Godot demo screenshot; MIT | — |
 | `docs/provenance.json` | MIT | Original extraction work; MIT | — |
 | `project.godot` | MIT | Imported `addons/radio_fx/tools/project.godot.in`; MIT | 5e27c6ef650538c8722ff5688dbb4df8811a6783d090bef14a537472a6227565 |
@@ -111,6 +113,9 @@ from the release. See [toolchain notices](TOOLCHAIN.md).
 | `tools/package_release.py` | MIT | Original extraction work; MIT | — |
 | `tools/render_icon.gd` | MIT | Original extraction work; MIT | — |
 | `tools/render_icon.gd.uid` | MIT | Original extraction work; MIT | — |
+| `tools/render_listening_demo.gd` | MIT | Original extraction work; MIT | — |
+| `tools/render_listening_demo.gd.uid` | MIT | Original extraction work; MIT | — |
+| `tools/render_listening_demo.sh` | MIT | Original extraction work; MIT | — |
 | `tools/requirements.lock` | MIT | Imported `addons/radio_fx/tools/requirements.lock`; MIT | be7904fe9d73abbac2fb840d2fa61ae7c3500d73fc29dec9a006bb8897b9da24 |
 | `tools/stage_consumer.py` | MIT | Original extraction work; MIT | — |
 | `tools/tests/test_audio_analysis.py` | MIT | Original extraction work; MIT | — |

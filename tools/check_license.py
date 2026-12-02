@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Offline MIT provenance/inventory and publication boundary gate (stdlib only)."""
+"""Offline licence provenance/inventory and publication boundary gate (stdlib only)."""
 from __future__ import annotations
 
 import argparse
@@ -13,6 +13,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = 'docs/provenance.json'
 AUDIT = 'docs/LICENSE_AUDIT.md'
+LISTENING_DEMO = 'docs/media/radio-fx-demo.wav'
 IGNORED = {'.git', '.godot', '.agents', '.aws', '.codex', '.xdg', '.cache', '__pycache__', 'build'}
 BANNED = re.compile('|'.join(('dead' + r'[\s_-]*' + 'air', 'cold' + 'water', 'co' + 'dy')), re.I)
 CODE_SUFFIXES = {'.gd', '.py', '.sh'}
@@ -41,11 +42,12 @@ def files(root: Path) -> list[str]:
 def audit_table(entries: dict) -> str:
     lines = [
         '# Licence audit', '',
-        'Every published file is listed below. MIT applies to the addon, demo, tests,',
+        'Every published file is listed below. MIT applies to the addon, interactive demo, tests,',
         'tooling and documentation. The imported addon already supplied an MIT licence;',
         'each imported code file had an MIT SPDX header. Resource/scene/UID files were',
         'reviewed as accompanying addon material. No contradictory notice or bundled',
-        'third-party audio, font, image or code was found. Demo screenshots are original.', '',
+        'third-party audio, font, image or code was found. Demo screenshots are original.',
+        'The listening demo is original synthesized speech and DSP audio dedicated under CC0 1.0.', '',
         'Imported source hashes identify the exact reviewed input before extraction edits.',
         'They are evidence of the reviewed snapshot, not a substitute for rights-holder',
         'confirmation. New extraction work is MIT under the root LICENSE. GUT and tool',
@@ -57,7 +59,9 @@ def audit_table(entries: dict) -> str:
     for name, entry in sorted(entries.items()):
         source = entry.get('source_path', '')
         origin = f'Imported `{source}`; MIT' if source else 'Original extraction work; MIT'
-        if 'media_sha256' in entry:
+        if name == LISTENING_DEMO:
+            origin = 'Original listening demo with eSpeak NG speech and Godot DSP'
+        elif 'media_sha256' in entry:
             origin = 'Godot demo screenshot; MIT'
         lines.append(f'| `{name}` | {entry["license"]} | {origin} | {entry.get("source_sha256", "—")} |')
     return '\n'.join(lines) + '\n'
@@ -76,6 +80,12 @@ def check(root: Path = ROOT, write: bool = False) -> int:
         raise ValueError('Missing MIT licence')
     media_count = 0
     for name, entry in entries.items():
+        if name == LISTENING_DEMO:
+            data = (root / name).read_bytes()
+            if (entry['license'] != 'CC0-1.0' or not data.startswith(b'RIFF') or data[8:12] != b'WAVE'
+                    or hashlib.sha256(data).hexdigest() != entry.get('media_sha256')):
+                raise ValueError(f'Reviewed listening demo changed: {name}')
+            continue
         if entry['license'] != 'MIT':
             raise ValueError(f'Unreviewed licence: {name}')
         if entry.get('source_path') and not re.fullmatch('[0-9a-f]{64}', entry.get('source_sha256', '')):

@@ -65,7 +65,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=check_license.ROOT)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--version', default='0.1.0')
+    parser.add_argument('--version', default='0.1.1')
     parser.add_argument('--format', choices=['source', 'addon'], default='source')
     args = parser.parse_args()
     (package_addon if args.format == 'addon' else package)(args.root, args.output, args.version)

@@ -53,7 +53,7 @@ verification.
 
 ## Source and addon archives
 
-`python tools/package_release.py --output /output/godot-radio-fx-0.1.0.tar.gz` creates a
+`python tools/package_release.py --output /output/godot-radio-fx-0.1.1.tar.gz` creates a
 reproducible gzip/tar from the reviewed inventory, with fixed timestamps and no
 usernames. Run it inside the test container. Engine state, downloaded tools,
 media and Git metadata cannot enter the archive. Extract into a new directory

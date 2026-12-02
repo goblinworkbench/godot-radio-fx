@@ -307,6 +307,10 @@
       "license": "MIT",
       "media_sha256": "9c811b9c546ded8746e50afa8ff0289e9e39daa158031640be947920b2b648e2"
     },
+    "docs/media/radio-fx-demo.wav": {
+      "license": "CC0-1.0",
+      "media_sha256": "35da02a5a5ea34f7c2bf3876542288470a483c1d5fa46a04af1aba34582ec7f4"
+    },
     "docs/media/ssb_usb.png": {
       "license": "MIT",
       "media_sha256": "b9eb18e485f11f2371bb3322f7ba18b08bf10165a6dbdc6bda13ce82d53ec0b9"
@@ -407,6 +411,15 @@
       "license": "MIT"
     },
     "tools/render_icon.gd.uid": {
+      "license": "MIT"
+    },
+    "tools/render_listening_demo.gd": {
+      "license": "MIT"
+    },
+    "tools/render_listening_demo.gd.uid": {
+      "license": "MIT"
+    },
+    "tools/render_listening_demo.sh": {
       "license": "MIT"
     },
     "tools/requirements.lock": {

@@ -1,6 +1,6 @@
 # Godot Radio FX
 
-**Goblin Workbench · 0.1.0 · MIT**
+**Goblin Workbench · 0.1.1 · MIT**
 
 MIT audio receiver effects for **Godot 4.5 and 4.7** (tested on Linux with 4.5.1 and 4.7.2): USB/LSB constant-Hz shifting,
 AM, narrowband FM character, CW and an orderwire telephone filter. Pure GDScript, procedural demo audio,
@@ -19,8 +19,8 @@ It needs no downloaded assets. An optional file picker accepts your own dry PCM 
 ![Demo showing a failing orderwire audition](docs/media/orderwire.png)
 
 **AI assistance.** Generative AI was used to write the addon code, tests and
-documentation and to create the icon artwork. Demo audio is synthesized
-procedurally in GDScript.
+documentation and to create the icon artwork. The interactive demo uses
+procedural audio. The listening demo uses synthesized speech.
 
 ```sh
 godot --path .                         # interactive demo
@@ -44,7 +44,29 @@ container. Engine caches and audio writes use tmpfs; evidence copies to `artifac
 The pinned Linux x86_64 toolchain and runner requirements are in
 [TOOLCHAIN.md](docs/TOOLCHAIN.md). [CONTRIBUTING.md](CONTRIBUTING.md) explains checks.
 
-## Hear each effect
+## Listening demo
+
+[Play the 28.5-second WAV](docs/media/radio-fx-demo.wav).
+
+| Time | What you hear |
+| --- | --- |
+| 0:00–0:02 | Dry voice reference |
+| 0:02–0:04 | AM, the same line through the wide passband with light static |
+| 0:04–0:07 | FM, two calls with a sweep off the carrier into hiss and back |
+| 0:07–0:10 | USB, mistuned speech and a falling heterodyne whistle as the receiver locks in |
+| 0:10–0:13 | LSB, the same tuning sweep with the opposite shift on speech |
+| 0:13–0:16 | Selective QSB, with speech fading against a steady static bed |
+| 0:16–0:19 | Squelch, two carrier bursts with a brief hiss tail after each |
+| 0:19–0:21.5 | CW, “CQ” in Morse over light static |
+| 0:21.5–0:24.5 | AM in a storm, with atmospheric crashes, hum and interference |
+| 0:24.5–0:28.5 | Failing orderwire at quality 25, with audible speech, crackle and dropouts |
+
+Goblin Workbench dedicates the original voice lines and listening demo WAV to the
+public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+Speech is generated locally with eSpeak NG. Render it again with Godot and
+`espeak-ng` on your PATH using `bash tools/render_listening_demo.sh`.
+
+## Quick audition
 
 The **Quick audition** menu replaces all settings, restarts seeded DSP and plays
 its own synthetic source. Each choice is independent of earlier edits. Start
@@ -101,8 +123,7 @@ container for analysis. Builds/installations never need to run on the host.
 Use Godot **4.5.1 or newer in the 4.5 series**, or **Godot 4.7** (tested
 with 4.7.2). Both versions support manual installation.
 
-1. Download `godot-radio-fx-0.1.0-addon.zip` from the
-   [GitHub release](https://github.com/goblinworkbench/godot-radio-fx/releases/tag/v0.1.0).
+1. Download the addon ZIP from [GitHub Releases](https://github.com/goblinworkbench/godot-radio-fx/releases).
 2. For a manual install, extract the ZIP at the root of your project so the
    scripts land in `res://addons/radio_fx/`. Keep the included `LICENSE` and
    `.gd.uid` files. From a source checkout, copy the same directory and omit
@@ -274,8 +295,8 @@ and any success threshold. Absolute station frequencies are never stored.
 The runtime, demo, tests, tooling and docs are MIT. The existing MIT notice is
 preserved verbatim in both root and addon `LICENSE`. The complete per-file
 [licence audit](docs/LICENSE_AUDIT.md) and [source hashes](docs/provenance.json)
-record reviewed origins; no recordings, fonts or third-party assets are bundled.
-All demo/audio fixtures are nonlinguistic procedural synthesis.
+record reviewed origins. The interactive demo and test fixtures use procedural
+audio. The CC0 listening demo is included with the source.
 Release authorship and original artwork are credited in the addon [notice](addons/radio_fx/NOTICE.md).
 
 [GitHub Actions](.github/workflows/checks.yml) uses the same container
@@ -283,7 +304,7 @@ commands as the local checks. The compatibility checks run on Linux x86_64.
 
 ## Packaging
 
-[CHANGELOG.md](CHANGELOG.md) records version 0.1.0. The
+[CHANGELOG.md](CHANGELOG.md) records version 0.1.1. The
 [Asset Store submission guide](docs/ASSET_STORE.md) and
 [listing fields](asset-store.json) describe the release.
 

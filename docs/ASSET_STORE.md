@@ -12,8 +12,8 @@ is the planned public repository. Confirm it opens before submitting the asset.
 3. In **Media**, upload the prepared 16:9 thumbnail and the three demo screenshots
    in [media](media/). The optional YouTube field can point to a hosted demo with
    audio if one is available.
-4. In **Versions**, upload `godot-radio-fx-0.1.0-addon.zip`. Enter version
-   **0.1.0**, minimum Godot **4.5.1**, and the prepared changelog. Leave the
+4. In **Versions**, upload `godot-radio-fx-0.1.1-addon.zip`. Enter version
+   **0.1.1**, minimum Godot **4.5.1**, and the prepared changelog. Leave the
    maximum blank and use the description to record which versions were tested.
 5. In **Overview**, review the draft and select **Submit** to send it for review.
 

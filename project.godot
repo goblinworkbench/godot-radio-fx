@@ -4,7 +4,7 @@ config_version=5
 
 [application]
 config/name="Godot Radio FX · Goblin Workbench"
-config/version="0.1.0"
+config/version="0.1.1"
 config/description="Procedural radio receiver effects by Goblin Workbench"
 config/icon="res://addons/radio_fx/icon.svg"
 run/main_scene="res://addons/radio_fx/demo/demo.tscn"

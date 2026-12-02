@@ -2,6 +2,10 @@
 
 All release authorship is **Goblin Workbench**. Versions use semantic versioning.
 
+## [0.1.1]
+
+- Kept speech audible between orderwire dropouts and added a 28.5-second listening demo with dry voice, tuning sweeps and all six receiver modes.
+
 ## [0.1.0]
 
 ### Added

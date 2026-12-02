@@ -1,6 +1,6 @@
 # Godot Radio FX
 
-**Goblin Workbench · 0.1.0 · MIT · Godot 4.5 and 4.7**
+**Goblin Workbench · 0.1.1 · MIT · Godot 4.5 and 4.7**
 
 Pure GDScript radio receiver effects: AM, FM audio character, USB/LSB constant-Hz
 shifting, atmospheric static, selective fading, carrier squelch, heterodyne, CW

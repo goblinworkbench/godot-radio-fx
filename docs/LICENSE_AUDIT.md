@@ -84,9 +84,12 @@ from the release. See [toolchain notices](TOOLCHAIN.md).
 | `docs/TOOLCHAIN.md` | MIT | Original extraction work; MIT | — |
 | `docs/media/.gdignore` | MIT | Original extraction work; MIT | — |
 | `docs/media/am.png` | MIT | Godot demo screenshot; MIT | — |
+| `docs/media/cw.png` | MIT | Godot demo screenshot; MIT | — |
+| `docs/media/fm.png` | MIT | Godot demo screenshot; MIT | — |
 | `docs/media/orderwire.png` | MIT | Godot demo screenshot; MIT | — |
 | `docs/media/radio-fx-demo.wav` | CC0-1.0 | Original listening demo with eSpeak NG speech and Godot DSP | — |
 | `docs/media/ssb_usb.png` | MIT | Godot demo screenshot; MIT | — |
+| `docs/media/thumbnail.png` | MIT | Store thumbnail based on the Radio FX icon; MIT | — |
 | `docs/provenance.json` | MIT | Original extraction work; MIT | — |
 | `project.godot` | MIT | Imported `addons/radio_fx/tools/project.godot.in`; MIT | 5e27c6ef650538c8722ff5688dbb4df8811a6783d090bef14a537472a6227565 |
 | `tools/Consumer.Containerfile` | MIT | Original extraction work; MIT | — |

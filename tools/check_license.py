@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = 'docs/provenance.json'
 AUDIT = 'docs/LICENSE_AUDIT.md'
 LISTENING_DEMO = 'docs/media/radio-fx-demo.wav'
+STORE_THUMBNAIL = 'docs/media/thumbnail.png'
 IGNORED = {'.git', '.godot', '.agents', '.aws', '.codex', '.xdg', '.cache', '__pycache__', 'build'}
 BANNED = re.compile('|'.join(('dead' + r'[\s_-]*' + 'air', 'cold' + 'water', 'co' + 'dy')), re.I)
 CODE_SUFFIXES = {'.gd', '.py', '.sh'}
@@ -61,6 +62,8 @@ def audit_table(entries: dict) -> str:
         origin = f'Imported `{source}`; MIT' if source else 'Original extraction work; MIT'
         if name == LISTENING_DEMO:
             origin = 'Original listening demo with eSpeak NG speech and Godot DSP'
+        elif name == STORE_THUMBNAIL:
+            origin = 'Store thumbnail based on the Radio FX icon; MIT'
         elif 'media_sha256' in entry:
             origin = 'Godot demo screenshot; MIT'
         lines.append(f'| `{name}` | {entry["license"]} | {origin} | {entry.get("source_sha256", "—")} |')
@@ -99,8 +102,9 @@ def check(root: Path = ROOT, write: bool = False) -> int:
                 and 'media_sha256' in entry):
             if (not data.startswith(b'\x89PNG\r\n\x1a\n')
                     or hashlib.sha256(data).hexdigest() != entry['media_sha256']):
-                raise ValueError(f'Reviewed screenshot changed: {name}')
-            media_count += 1
+                raise ValueError(f'Reviewed PNG changed: {name}')
+            if name != STORE_THUMBNAIL:
+                media_count += 1
             continue
         try:
             text = data.decode('utf-8')

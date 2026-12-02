@@ -175,6 +175,28 @@ func test_failing_orderwire_has_seeded_dropouts() -> void:
 	dsp.process_buffer(_tone(1000, 10))
 	assert_gt(dsp.dropout_count, 0)
 
+func test_failing_orderwire_voice_stays_above_the_noise_bed() -> void:
+	var speech := DSP.new(16000, 1937)
+	var noise := DSP.new(16000, 1937)
+	var settings := {"mode": "ORDERWIRE", "link_quality": 25, "output_gain": 1}
+	speech.configure(settings)
+	noise.configure(settings)
+	var voice_power := 0.0
+	var noise_power := 0.0
+	var open_frames := 0
+	# Identical seeds give the same noise and gate. Measure only while the
+	# line carries voice; intentional erasures are covered by a separate test.
+	for sample in PCM.synthetic(6):
+		var mixed := speech.process_sample(sample)
+		var bed := noise.process_sample(0.0)
+		if speech.gate > 0.99:
+			voice_power += pow(mixed - bed, 2)
+			noise_power += bed * bed
+			open_frames += 1
+	assert_gt(open_frames, 16000)
+	assert_gt(noise_power, 0.0)
+	assert_gt(voice_power, noise_power, "Speech power exceeds hiss and crackle (0 dB SNR)")
+
 func test_good_orderwire_has_no_dropouts() -> void:
 	var dsp := DSP.new()
 	dsp.configure({"mode": "ORDERWIRE", "link_quality": 85})

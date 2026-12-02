@@ -54,7 +54,8 @@ static func metrics(raw: Dictionary, custom_profile: Resource = null) -> Diction
 	var p := sanitize(raw)
 	var spec: Resource = profile(p.mode) if custom_profile == null else custom_profile
 	if p.mode == "ORDERWIRE":
-		var voice := clampf((p.link_quality - 15.0) / 65.0, 0.0, 1.0)
+		# Keep speech present on a failing line; it fades out near the dead-link threshold.
+		var voice := sqrt(clampf((p.link_quality - 15.0) / 65.0, 0.0, 1.0))
 		return {"intelligibility": voice, "carrier": voice, "shift_hz": 0.0, "tuning": 1.0, "bfo": 1.0}
 	var tune := clampf(1.0 - absf(p.offset_hz) / maxf(1.0, spec.tuning_width_hz), 0.0, 1.0)
 	var bfo := 1.0

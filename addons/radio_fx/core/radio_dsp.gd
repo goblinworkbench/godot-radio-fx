@@ -21,6 +21,7 @@ var _delay := PackedFloat32Array()
 var _hilbert := PackedFloat32Array()
 var _cursor := 0
 var _phase := 0.0
+var _beat_phase := 0.0
 var _envelope := 0.03
 var _tail := 0.0
 var _crash := 0.0
@@ -124,7 +125,9 @@ func process_sample(dry: float) -> float:
 	# An AM carrier beating against BFO / nearby carrier produces a whistle.
 	var beat: float = absf(measurement.shift_hz)
 	if beat > 35.0 and beat < 3500.0:
-		static_signal += p.heterodyne * 0.1 * sin(TAU * beat * time_s)
+		_beat_phase = fposmod(_beat_phase + TAU * beat * dt, TAU)
+		var beat_gain := smoothstep(35.0, 80.0, beat) * (1.0 - smoothstep(3400.0, 3500.0, beat))
+		static_signal += p.heterodyne * 0.1 * beat_gain * sin(_beat_phase)
 	var mixed: float = voice + static_signal
 	var envelope_coeff := _attack if absf(mixed) > _envelope else _release
 	_envelope += envelope_coeff * (absf(mixed) - _envelope)
@@ -154,22 +157,22 @@ func _frequency_shift(value: float, hz: float) -> float:
 
 func _telephone(dry: float, noise: float, dt: float) -> float:
 	var q: float = parameters.link_quality
+	var impairment := 1.0 - q / 100.0
 	# Below threshold: deterministic seeded 0.2–1.5 s erasures, not frame-rate RNG.
 	if dropout_remaining > 0.0:
 		dropout_remaining = maxf(0.0, dropout_remaining - dt)
 	elif q < 40.0 and rng.randf() < ((40.0 - q) / 40.0) * 2.0 * dt:
 		dropout_remaining = rng.randf_range(0.2, 1.5)
 		dropout_count += 1
-	if rng.randf() < (1.0 - q / 100.0) * 16.0 * dt:
-		_crackle = rng.randf_range(-0.3, 0.3)
+	if rng.randf() < impairment * 16.0 * dt:
+		_crackle = rng.randf_range(-0.11, 0.11)
 	_crackle *= exp(-dt / 0.004)
 	var gate_target := 1.0 if q >= 15.0 and dropout_remaining <= 0.0 else 0.0
 	gate += (_gate_open if gate_target > gate else _gate_close) * (gate_target - gate)
 	var voice: float = tanh(dry * 2.0) * 0.5 * measurement.intelligibility * gate
-	var noise_gain := lerpf(0.002, 0.10, pow(1.0 - q / 100.0, 1.5))
-	if q < 40.0:
-		noise_gain = 0.2511886 * 0.5 # -12 dB peak noise bed, with 6 dB safety headroom.
-	var line: float = voice + noise * noise_gain + _crackle * (1.0 - q / 100.0)
+	# A continuous noise curve leaves room for speech and crackle over the bed.
+	var noise_gain := lerpf(0.002, 0.022, pow(impairment, 1.5))
+	var line: float = voice + noise * noise_gain + _crackle * impairment
 	# Silence below 15 means the whole link, including the noise bed, dies away.
 	if q < 15.0:
 		line *= gate

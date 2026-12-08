@@ -1,5 +1,7 @@
 # Godot Radio FX
 
+[![CI](https://github.com/goblinworkbench/godot-radio-fx/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/goblinworkbench/godot-radio-fx/actions/workflows/checks.yml)
+
 **Goblin Workbench · 0.1.1 · MIT**
 
 MIT audio receiver effects for **Godot 4.5 and 4.7** (tested on Linux with 4.5.1 and 4.7.2): USB/LSB constant-Hz shifting,
